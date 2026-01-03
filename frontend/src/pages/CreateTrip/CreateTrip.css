@@ -1,0 +1,56 @@
+:root {
+	--bg-sand: #f3f0e7;
+	--navy: #192a3e;
+	--coral: #f2545b;
+	--mint: #05f2c7;
+	--white: #ffffff;
+	--slate-200: #e2e8f0;
+}
+
+body {
+	background-color: var(--bg-sand);
+	font-family: "Inconsolata", monospace;
+	color: var(--navy);
+}
+
+/* Specific Font Utilities */
+.font-pixel {
+	font-family: "Jersey 10", sans-serif;
+	letter-spacing: 0.02em;
+}
+
+.font-mono {
+	font-family: "Inconsolata", monospace;
+}
+
+/* Floating Animation */
+@keyframes float {
+	0% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(-10px);
+	}
+	100% {
+		transform: translateY(0px);
+	}
+}
+
+.floating-card {
+	animation: float 6s ease-in-out infinite;
+}
+
+/* Custom Scrollbar for the Dialog */
+::-webkit-scrollbar {
+	width: 8px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: #94a3b8;
+}

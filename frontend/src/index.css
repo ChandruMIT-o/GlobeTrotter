@@ -1,0 +1,32 @@
+/* src/index.css */
+@import url("https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap");
+
+:root {
+	/* Nature Palette */
+	--color-forest: #0d1c15;
+	--color-forest-light: #1a2e24;
+	--color-sage: #e1e8e5;
+	--color-sage-light: #f0f4f2;
+	--color-alpine: #3e5c48;
+	--color-alpine-hover: #2c4233;
+	--color-solar: #f2c94c;
+	--color-carbon: #1a1a1a;
+	--color-white: #ffffff;
+
+	/* Spacing & Radius */
+	--radius-card: 32px;
+	--radius-pill: 100px;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: "Urbanist", sans-serif;
+	background-color: var(--color-sage);
+	color: var(--color-carbon);
+	-webkit-font-smoothing: antialiased;
+}
+
+* {
+	box-sizing: border-box;
+}
