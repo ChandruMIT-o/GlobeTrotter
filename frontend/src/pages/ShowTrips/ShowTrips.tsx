@@ -40,7 +40,7 @@ const ALL_TRIPS = [
 		visibility: "private",
 		// FIXED IMAGE: High-res Kapaleeshwarar Temple
 		coverImage:
-			"https://images.unsplash.com/photo-1582510003544-bea4e1e978a4?q=80&w=1200&auto=format&fit=crop",
+			"https://deih43ym53wif.cloudfront.net/large_kapaleeshwarar-tmple-india-chennai-shutterstock_1171245493_44b78953d1.jpeg",
 		tripMates: [],
 	},
 	{

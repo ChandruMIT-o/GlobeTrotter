@@ -34,6 +34,7 @@ interface TripFormProps {
 }
 
 const CITIES = [
+	"Chennai, India",
 	"Tokyo, Japan",
 	"Paris, France",
 	"New York, USA",

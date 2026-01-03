@@ -1,26 +1,25 @@
 from sqlalchemy.orm import Session
 from app.models.user import User
 from app.core.security import hash_password, verify_password
+from app.schemas.auth import RegisterRequest
 
-
-def register_user(db: Session, data: dict):
+def register_user(db: Session, data: RegisterRequest):
     user = User(
-        first_name=data["first_name"],
-        last_name=data["last_name"],
-        email=data["email"],
-        phone=data.get("phone"),
-        country=data.get("country"),
-        state=data.get("state"),
-        city=data.get("city"),
-        description=data.get("description"),
-        profile_pic=data.get("profile_pic"),
-        hashed_password=hash_password(data["password"]),
+        first_name=data.first_name,
+        last_name=data.last_name,
+        email=data.email,
+        phone=data.phone,
+        country=data.country,
+        state=data.state,
+        city=data.city,
+        hashed_password=hash_password(data.password),
     )
 
     db.add(user)
     db.commit()
     db.refresh(user)
     return user
+
 
 
 def authenticate(db: Session, email: str, password: str):

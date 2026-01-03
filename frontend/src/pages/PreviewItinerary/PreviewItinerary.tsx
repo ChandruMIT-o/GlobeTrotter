@@ -75,7 +75,7 @@ export default function PreviewItinerary() {
 		e: React.SyntheticEvent<HTMLImageElement, Event>
 	) => {
 		e.currentTarget.src =
-			"https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80"; // Generic travel fallback
+			"https://deih43ym53wif.cloudfront.net/large_kapaleeshwarar-tmple-india-chennai-shutterstock_1171245493_44b78953d1.jpeg"; // Generic travel fallback
 		e.currentTarget.onerror = null; // Prevent infinite loop
 	};
 

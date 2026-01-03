@@ -161,7 +161,7 @@ export default function Login() {
 									mb: 1,
 								}}
 							>
-								TRAVELER LOG
+								Globe Trotter
 							</Typography>
 							<Typography variant="body1" color="text.secondary">
 								Enter your credentials to access the terminal.

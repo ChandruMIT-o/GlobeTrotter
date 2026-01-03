@@ -4,6 +4,7 @@ from app.db.session import SessionLocal
 from app.schemas.auth import *
 from app.services import auth_service, otp_service, email_service
 from app.core.jwt import create_access_token
+from app.schemas.auth import RegisterRequest
 from app.core.config import ACCESS_TOKEN_EXPIRE_MINUTES
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
@@ -16,7 +17,7 @@ def get_db():
         db.close()
 
 @router.post("/register")
-def register(data: dict, db: Session = Depends(get_db)):
+def register(data: RegisterRequest, db: Session = Depends(get_db)):
     return auth_service.register_user(db, data)
 
 @router.post("/login")
