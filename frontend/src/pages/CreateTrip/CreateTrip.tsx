@@ -13,6 +13,7 @@ import { ArrowLeft } from "lucide-react";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs from "dayjs";
+import { useNavigate } from "react-router-dom";
 
 import "./CreateTrip.css";
 
@@ -39,19 +40,17 @@ const theme = createTheme({
 		background: { default: "#F3F0E7", paper: "#FFFFFF" },
 		text: { primary: "#192A3E", secondary: "#64748B" },
 	},
-	// REMOVED: The entire 'components' object.
-	// We now rely on default MUI consistency.
 });
 
-// UPDATED: Verified high-quality travel images
 export const COVER_PRESETS = [
-	"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=600&auto=format&fit=crop", // Roadtrip/Adventure
-	"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=600&auto=format&fit=crop", // Paris
-	"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop", // Beach
-	"https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=600&auto=format&fit=crop", // Tokyo/Neon
+	"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=600&auto=format&fit=crop",
+	"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=600&auto=format&fit=crop",
+	"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop",
+	"https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=600&auto=format&fit=crop",
 ];
 
 export default function CreateTrip() {
+	const navigate = useNavigate();
 	const [openCommunity, setOpenCommunity] = useState(false);
 	const [formData, setFormData] = useState({
 		title: "",
@@ -61,7 +60,7 @@ export default function CreateTrip() {
 		visibility: "private",
 		coverImage: COVER_PRESETS[0],
 		tripMates: [] as string[],
-		activities: [] as string[], // Add activities state to prevent preview errors
+		activities: [] as string[],
 	});
 
 	const handleUpdate = (field: string, value: any) => {
@@ -78,6 +77,18 @@ export default function CreateTrip() {
 			endDate: dayjs().add(tripData.days, "day"),
 		}));
 		setOpenCommunity(false);
+	};
+
+	// FIX: Convert Dayjs objects to Strings before navigation
+	const handleLaunch = () => {
+		const serializedData = {
+			...formData,
+			startDate: formData.startDate
+				? formData.startDate.toISOString()
+				: null,
+			endDate: formData.endDate ? formData.endDate.toISOString() : null,
+		};
+		navigate("/itinerary", { state: { tripData: serializedData } });
 	};
 
 	return (
@@ -123,6 +134,7 @@ export default function CreateTrip() {
 											onOpenCommunity={() =>
 												setOpenCommunity(true)
 											}
+											onLaunch={handleLaunch}
 										/>
 									</Box>
 								</Fade>

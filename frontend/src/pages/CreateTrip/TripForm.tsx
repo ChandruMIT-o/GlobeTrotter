@@ -30,6 +30,7 @@ interface TripFormProps {
 	onUpdate: (field: string, value: any) => void;
 	presets: string[];
 	onOpenCommunity: () => void;
+	onLaunch: () => void;
 }
 
 const CITIES = [
@@ -50,6 +51,7 @@ export default function TripForm({
 	onUpdate,
 	presets,
 	onOpenCommunity,
+	onLaunch,
 }: TripFormProps) {
 	const handleInviteMore = () => {
 		alert("Invite link copied to clipboard!");
@@ -77,7 +79,6 @@ export default function TripForm({
 				sx={{ p: 4, bgcolor: "#fff", border: "1px solid #e2e8f0" }}
 			>
 				<Stack spacing={2.5}>
-					{/* 1. Title */}
 					<TextField
 						fullWidth
 						size="small"
@@ -94,7 +95,6 @@ export default function TripForm({
 						}}
 					/>
 
-					{/* 2. Destination + Community Button */}
 					<Box>
 						<Stack direction="row" spacing={1}>
 							<Autocomplete
@@ -154,7 +154,6 @@ export default function TripForm({
 						</Typography>
 					</Box>
 
-					{/* 3. Dates */}
 					<Stack direction="row" spacing={2}>
 						<DatePicker
 							label="Start Date"
@@ -178,7 +177,6 @@ export default function TripForm({
 						/>
 					</Stack>
 
-					{/* 4. Tripmates + Invite Button */}
 					<Stack direction="row" spacing={1} alignItems="flex-start">
 						<Autocomplete
 							multiple
@@ -195,19 +193,26 @@ export default function TripForm({
 								)
 							}
 							renderTags={(value, getTagProps) =>
-								value.map((option, index) => (
-									<Chip
-										avatar={
-											<Avatar
-												alt={option.label}
-												src={option.avatar}
-											/>
-										}
-										label={option.label}
-										size="small"
-										{...getTagProps({ index })}
-									/>
-								))
+								value.map((option, index) => {
+									// FIX: Destructure key to prevent spread warning
+									const { key, ...tagProps } = getTagProps({
+										index,
+									});
+									return (
+										<Chip
+											key={key}
+											avatar={
+												<Avatar
+													alt={option.label}
+													src={option.avatar}
+												/>
+											}
+											label={option.label}
+											size="small"
+											{...tagProps}
+										/>
+									);
+								})
 							}
 							renderInput={(params) => (
 								<TextField
@@ -251,7 +256,6 @@ export default function TripForm({
 						</Tooltip>
 					</Stack>
 
-					{/* 5. Privacy */}
 					<Box
 						sx={{
 							display: "flex",
@@ -292,7 +296,6 @@ export default function TripForm({
 						/>
 					</Box>
 
-					{/* 6. Cover Image */}
 					<Box>
 						<Typography
 							variant="caption"
@@ -322,7 +325,7 @@ export default function TripForm({
 									sx={{
 										width: 60,
 										height: 60,
-										borderRadius: "4px", // Standard MUI radius
+										borderRadius: "4px",
 										cursor: "pointer",
 										objectFit: "cover",
 										border:
@@ -348,6 +351,7 @@ export default function TripForm({
 						size="large"
 						endIcon={<ArrowRight size={18} />}
 						sx={{ mt: 1, py: 1.5 }}
+						onClick={onLaunch}
 					>
 						Launch Planner
 					</Button>

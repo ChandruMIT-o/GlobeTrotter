@@ -30,3 +30,26 @@ body {
 * {
 	box-sizing: border-box;
 }
+
+/* Leaflet Customizations */
+.leaflet-popup-content-wrapper {
+	padding: 0;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+.leaflet-popup-content {
+	margin: 0 !important;
+	width: 200px !important;
+}
+.leaflet-popup-tip {
+	background: white;
+}
+/* Remove the close button X if we want a cleaner look, or style it */
+.leaflet-popup-close-button {
+	color: white !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+	font-size: 20px !important;
+	right: 6px !important;
+	top: 6px !important;
+}
