@@ -1,0 +1,20 @@
+.step h3 {
+  margin-bottom: 12px;
+  color: #0b4a6f;
+}
+
+.step-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* make buttons sit together but allow full width on small screens */
+.step-buttons .btn {
+  flex: 1;
+  min-width: 120px;
+}
+
+/* responsive */
+@media (max-width: 520px) {
+  .step-buttons { flex-direction: column; }
+} 

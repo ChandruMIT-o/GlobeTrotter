@@ -1,0 +1,25 @@
+.step {
+  padding: 18px 8px;
+}
+
+.step h2 {
+  margin-bottom: 14px;
+  font-size: 1.25rem;
+  color: #0b4a6f; /* deep ocean */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step .step-buttons {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* small helper to keep forms compact */
+.step .note {
+  font-size: 0.85rem;
+  color: #475569;
+  margin-bottom: 10px;
+} 

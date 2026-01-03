@@ -1,0 +1,33 @@
+:root{
+  --primary: #0ea5a4; /* teal */
+  --accent: #ff7a59; /* warm accent */
+  --bg: linear-gradient(135deg, #f0f9ff 0%, #e6fffa 100%);
+}
+
+.auth-container{
+  min-height: 80vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 24px;
+} 
+
+.auth-box{
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.08);
+  border: 1px solid rgba(10, 20, 30, 0.03);
+}
+
+/* general step heading style */
+.step h2, .step h3 {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* small helper for step sections */
+.step{
+  padding: 6px 4px;
+}
